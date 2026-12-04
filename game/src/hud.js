@@ -1,7 +1,7 @@
 import { VIEW, WORLD, PALETTE, FONT, SHIP } from './config.js';
 
 export function createHud() {
-  return { message: '', messageTime: 0 };
+  return { message: '', messageTime: 0, chartBannerShown: false, scanCooldown: 0 };
 }
 
 export function setMessage(hud, text, duration = 3.0) {
@@ -18,6 +18,14 @@ export function updateHud(hud, dt) {
 
 export function drawHud(ctx, state, hud) {
   const { ship, planets, crystalsCollected, crystalsTotal, discoveredCount, log, resources, sites, sitesFound, sectorName } = state;
+
+  if (planets.length > 0 && discoveredCount < planets.length) {
+    hud.chartBannerShown = false;
+  }
+  if (!hud.chartBannerShown && planets.length > 0 && discoveredCount === planets.length) {
+    hud.chartBannerShown = true;
+    setMessage(hud, 'SECTOR CHARTED', 2.4);
+  }
 
   drawPanel(ctx, 16, 16, 350, 116);
   ctx.textAlign = 'left';

@@ -4,13 +4,15 @@ import { randRange, pick } from './random.js';
 export function createStarfield(random) {
   const stars = [];
   for (let i = 0; i < 280; i++) {
+    const seed = random();
     stars.push({
       x: random() * WORLD.width,
       y: random() * WORLD.height,
       r: randRange(random, 0.4, 2.3),
       a: randRange(random, 0.25, 0.95),
-      tw: randRange(random, 0.4, 2.1),
-      phase: random() * Math.PI * 2,
+      seed,
+      tw: 0.45 + seed * 1.9,
+      phase: seed * Math.PI * 2,
       parallax: randRange(random, 0.18, 0.85),
       hue: random() < 0.12 ? pick(random, ['#ffd7a8', '#a8d8ff', '#d4b8ff', '#b8ffd8', '#ffb8c8']) : null,
     });
@@ -84,7 +86,7 @@ export function drawStarfield(ctx, field, camera, time) {
   for (const s of field.stars) {
     const p = parallaxPos(s.x, s.y, camera, s.parallax);
     if (!onScreen(p.x, p.y, 10)) continue;
-    const twinkle = 0.72 + 0.28 * Math.sin(time * s.tw + s.phase);
+    const twinkle = 0.74 + 0.26 * Math.sin(time * s.tw + s.phase);
     const a = s.a * twinkle;
     ctx.globalAlpha = a;
     ctx.fillStyle = s.hue || '#eef6ff';
@@ -95,7 +97,7 @@ export function drawStarfield(ctx, field, camera, time) {
     if (s.r > 1.7) {
       ctx.strokeStyle = s.hue || '#eef6ff';
       ctx.lineWidth = 0.5;
-      ctx.globalAlpha = a * 0.35;
+      ctx.globalAlpha = a * 0.35 * (0.85 + 0.15 * twinkle);
       ctx.beginPath();
       ctx.moveTo(p.x - s.r * 2.2, p.y);
       ctx.lineTo(p.x + s.r * 2.2, p.y);
