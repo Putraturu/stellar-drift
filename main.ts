@@ -12,7 +12,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +43,11 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  const dossierBytes = statSync(join(out, 'dossier.json')).size;
+  const screenshotCount = existsSync(join(out, 'screenshots'))
+    ? readdirSync(join(out, 'screenshots')).length
+    : 0;
+  console.log(`dossier.json written: ${dossierBytes} bytes, ${screenshotCount} screenshots`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
