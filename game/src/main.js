@@ -154,6 +154,8 @@ function frame(now) {
   if (mode === 'title') {
     if (input.takeScan()) {
       mode = 'play';
+      hud.message = '';
+      hud.messageTime = 0;
       setMessage(hud, `Welcome to ${world.state.sectorName}. Chart the unknown.`, 2.8);
       syncStatus();
     }
