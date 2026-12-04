@@ -126,11 +126,9 @@ function drawNebula(ctx, x, y, n) {
 function parallaxPos(worldX, worldY, camera, parallax) {
   const cx = camera.x + VIEW.width / 2;
   const cy = camera.y + VIEW.height / 2;
-  const ox = (worldX - cx) * parallax;
-  const oy = (worldY - cy) * parallax;
   return {
-    x: VIEW.width / 2 + ox - (camera.x * (parallax - 0.15)),
-    y: VIEW.height / 2 + oy - (camera.y * (parallax - 0.15)),
+    x: VIEW.width / 2 + (worldX - cx) * parallax,
+    y: VIEW.height / 2 + (worldY - cy) * parallax,
   };
 }
 
